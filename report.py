@@ -40,3 +40,10 @@ def display_process_info(top_cpu, top_memory):
             f"{process['cpu_usage']:<12.2f}"
             f"{process['memory_usage_mb']:<12.2f}"
         )
+
+def display_tool_info(tools):
+    print("\n========== TOOL INFORMATION ==========")
+    for tool, info in tools.items():
+        print(f"{tool}:")
+        print(f"  Path: {info['path']}")
+        print(f"  Version: {info['version'] or 'Not detected'}")
