@@ -20,9 +20,9 @@ def get_tool_info():
 
 def get_tool_version(command):
     try:
-        result = subprocess.run([command, "--version"], capture_output=True, text=True,shell=(command == "code"),check=True)
+        result = subprocess.run([command, "--version"], capture_output=True, text=True,shell=(command == "code"),check=True,timeout=5)
         output = result.stdout.strip() or result.stderr.strip()
         return output.splitlines()[0] if output else None
-    except (FileNotFoundError, subprocess.CalledProcessError):
+    except (FileNotFoundError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
         return None
 
