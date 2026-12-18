@@ -17,3 +17,26 @@ def export_json(info):
             json.dump(info, file, indent=4)
     except OSError as e:
         print(f"Error occurred while writing to file: {e}")
+
+def display_process_info(top_cpu, top_memory):
+    print("\n========== TOP 10 CPU PROCESSES ==========")
+    print(f"{'PID':<10}{'NAME':<25}{'CPU %':<12}{'MEMORY MB':<12}")
+
+    for process in top_cpu:
+        print(
+            f"{process['pid']:<10}"
+            f"{process['name']:<25}"
+            f"{process['cpu_usage']:<12.2f}"
+            f"{process['memory_usage_mb']:<12.2f}"
+        )
+
+    print("\n========== TOP 10 MEMORY PROCESSES ==========")
+    print(f"{'PID':<10}{'NAME':<25}{'CPU %':<12}{'MEMORY MB':<12}")
+
+    for process in top_memory:
+        print(
+            f"{process['pid']:<10}"
+            f"{process['name']:<25}"
+            f"{process['cpu_usage']:<12.2f}"
+            f"{process['memory_usage_mb']:<12.2f}"
+        )
